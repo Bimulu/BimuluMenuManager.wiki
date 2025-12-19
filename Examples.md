@@ -147,3 +147,130 @@ items:
 
 ---
 ## 💰 shop.yml – Shop (Vault + Cost + Cooldown)
+```yml
+id: shop
+title: "<green><bold>Shop</bold></green>"
+rows: 5
+
+items:
+  "10":
+    material: DIAMOND
+    name: "<aqua>1x Diamond</aqua>"
+    lore:
+      - "<gray>Pris: <gold>2500</gold></gray>"
+    actions:
+      LEFT:
+        cooldown: "2s"
+        cost:
+          amount: 2500
+          fail:
+            - "MESSAGE:<red>Du har ikke råd. Pris: %cost%</red>"
+        run:
+          - "CONSOLE:give %player% diamond 1"
+          - "MESSAGE:<green>Købt for %cost%</green>"
+
+  "40":
+    material: ARROW
+    name: "<gray>Tilbage</gray>"
+    actions:
+      LEFT:
+        run:
+          - "OPEN:hub"
+```
+---
+## 🏅 ranks.yml – Ranks & Conditions
+```yml
+id: ranks
+title: "<white><bold>Ranks</bold></white>"
+rows: 4
+
+items:
+  "11":
+    material: IRON_INGOT
+    name: "<white>Iron Rank</white>"
+    actions:
+      LEFT:
+        cost:
+          amount: 5000
+          fail:
+            - "MESSAGE:<red>Pris: %cost%</red>"
+        run:
+          - "CONSOLE:lp user %player% parent add iron"
+          - "MESSAGE:<green>Iron rank købt!</green>"
+
+  "13":
+    material: GOLD_INGOT
+    name: "<gold>Gold Rank</gold>"
+    actions:
+      LEFT:
+        conditions:
+          all:
+            - "PAPI_COMPARE:%player_level%:>=:10"
+        run:
+          - "OPEN:confirm_gold"
+      RIGHT:
+        run:
+          - "MESSAGE:<yellow>Kræver level 10.</yellow>"
+```
+---
+## ❓ confirm_gold.yml – Bekræft køb
+```yml
+id: confirm_gold
+title: "<red><bold>Køb Gold Rank?</bold></red>"
+rows: 3
+
+items:
+  "11":
+    material: LIME_WOOL
+    name: "<green>JA</green>"
+    actions:
+      LEFT:
+        cost:
+          amount: 15000
+          fail:
+            - "MESSAGE:<red>Du har ikke råd.</red>"
+        run:
+          - "CONSOLE:lp user %player% parent add gold"
+          - "OPEN:ranks"
+
+  "15":
+    material: RED_WOOL
+    name: "<red>NEJ</red>"
+    actions:
+      LEFT:
+        run:
+          - "OPEN:ranks"
+```
+---
+## 🎒 kits.yml – Kits (Cooldown + Permissions)
+```yml
+id: kits
+title: "<blue><bold>Kits</bold></blue>"
+rows: 4
+
+items:
+  "10":
+    material: WOODEN_SWORD
+    name: "<gray>Starter Kit</gray>"
+    actions:
+      LEFT:
+        cooldown: "1m"
+        cooldown_fail:
+          - "MESSAGE:<red>Vent %cooldown_remaining%</red>"
+        run:
+          - "PLAYER:kit starter"
+          - "MESSAGE:<green>Starter kit modtaget.</green>"
+
+  "12":
+    material: DIAMOND_SWORD
+    name: "<aqua>VIP Kit</aqua>"
+    actions:
+      LEFT:
+        conditions:
+          all:
+            - "PERMISSION:bimulumenumanager.vip"
+        cooldown: "6h"
+        run:
+          - "PLAYER:kit vip"
+          - "MESSAGE:<green>VIP kit modtaget!</green>"
+```
