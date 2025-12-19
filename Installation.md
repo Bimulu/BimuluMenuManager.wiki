@@ -1,14 +1,23 @@
-# BimuluMenuManager Wiki
+# Installation
 
-Velkommen til den officielle wiki for **BimuluMenuManager** 🎉  
+## Krav
+- Paper / Spigot 1.21.x
+- Vault
+- Economy-plugin (EssentialsX, CMI, osv.)
+- (Valgfrit) PlaceholderAPI
 
-Her finder du komplet dokumentation for:
-- Installation
-- Menu- og YAML-struktur
-- Actions og kliktyper
-- Conditions, PlaceholderAPI og Vault
-- Shop-system (cost)
-- Cooldowns
-- Eksempler og fejlfinding
+## Installation
+1. Download eller byg `BimuluMenuManager.jar`
+2. Læg filen i `/plugins`
+3. Start serveren
+4. Mapper oprettes automatisk:
 
-➡️ Brug menuen i venstre side til at navigere.
+plugins/BimuluMenuManager/
+└── menus/
+
+## Kommandoer
+- /menu open <menuId> [player]
+- /menu reload
+
+## Permission
+bimulumenumanager.admin
