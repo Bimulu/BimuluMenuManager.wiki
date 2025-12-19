@@ -6,3 +6,4 @@ Menu åbner ikke:
 
 Cost virker ikke:
 - Vault installeret?
+- Economy Providing Plugin? Fx. Essentials, IConomy osv.
